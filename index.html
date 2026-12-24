@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Navidad — ATT. Ronaldo_Infante</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            pine: '#0d261d',
+            pineDeep: '#071711',
+            burgundy: '#5a121c',
+            crimson: '#a8142b',
+            emerald: '#166b47',
+            champagne: '#f7e7b4',
+            gold: '#d4af37',
+            goldLight: '#f3e2a3',
+            ivory: '#fbf7ee',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --gold-grad: linear-gradient(135deg, #9c6f19 0%, #fff0bd 38%, #d4af37 64%, #f7e7b4 82%, #7d5410 100%);
+      --ruby-velvet: radial-gradient(circle at 22% 18%, #b51731 0%, #650b1a 48%, #26040b 100%);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #190308;
+      color: #fbf7ee;
+      overflow-x: hidden;
+      font-family: 'Inter', system-ui, sans-serif;
+      perspective: 1600px;
+    }
+
+    /* Degradado editorial 3D: rojo rubí/carmesí vibrante, dorado champán y acentos de esmeralda */
+    .holiday-bg {
+      background:
+        radial-gradient(circle at 50% 8%, rgba(247, 231, 180, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(196, 20, 48, 0.88) 0%, transparent 56%),
+        radial-gradient(circle at 88% 80%, rgba(20, 107, 70, 0.56) 0%, transparent 52%),
+        radial-gradient(circle at 76% 18%, rgba(168, 20, 43, 0.52) 0%, transparent 42%),
+        linear-gradient(158deg, #640b1b 0%, #2a040c 46%, #0b261b 100%);
+    }
+
+    /* Haces cálidos de iluminación volumétrica y bokeh ambiental */
+    .light-beams {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        conic-gradient(from 160deg at 50% -8%, transparent 0deg, rgba(247, 231, 180, 0.16) 13deg, transparent 26deg, rgba(212, 175, 55, 0.13) 40deg, transparent 58deg, rgba(255, 240, 189, 0.16) 74deg, transparent 94deg, rgba(214, 40, 63, 0.12) 114deg, transparent 136deg);
+      filter: blur(20px);
+      animation: beamSway 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes beamSway {
+      0% { transform: translateX(-2.5%) scale(1.03); opacity: 0.78; }
+      100% { transform: translateX(2.5%) scale(1.09); opacity: 1; }
+    }
+
+    .bokeh-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 16% 22%, rgba(247, 231, 180, 0.24) 0, rgba(247, 231, 180, 0) 76px),
+        radial-gradient(circle at 84% 26%, rgba(212, 175, 55, 0.22) 0, rgba(212, 175, 55, 0) 92px),
+        radial-gradient(circle at 26% 80%, rgba(224, 38, 66, 0.30) 0, rgba(224, 38, 66, 0) 125px),
+        radial-gradient(circle at 78% 76%, rgba(25, 134, 88, 0.28) 0, rgba(25, 134, 88, 0) 110px);
+      animation: bokehPulse 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes bokehPulse {
+      0% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    /* Adornos 3D flotantes en los bordes (esferas metálicas, lazos y profundidad) */
+    .ornament-3d {
+      position: fixed;
+      pointer-events: none;
+      z-index: 12;
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.58));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bauble-sphere {
+      position: relative;
+      border-radius: 9999px;
+      box-shadow:
+        inset -10px -12px 22px rgba(0, 0, 0, 0.55),
+        inset 10px 10px 18px rgba(255, 255, 255, 0.38),
+        0 18px 34px rgba(0, 0, 0, 0.52);
+    }
+
+    .bauble-sphere::before {
+      content: '';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 11px;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(90deg, #8b6214, #fff0bd, #d4af37);
+      border: 1px solid rgba(255, 240, 189, 0.65);
+    }
+
+    .bauble-sphere::after {
+      content: '';
+      position: absolute;
+      top: 14%;
+      left: 18%;
+      width: 34%;
+      height: 22%;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.72), transparent 75%);
+      transform: rotate(-28deg);
+    }
+
+    .bauble-ruby {
+      background: radial-gradient(circle at 30% 25%, #ff6b81 0%, #c91834 45%, #5b0714 100%);
+    }
+
+    .bauble-gold {
+      background: radial-gradient(circle at 30% 25%, #fff5cc 0%, #d4af37 48%, #6d4b0c 100%);
+    }
+
+    .bauble-emerald {
+      background: radial-gradient(circle at 30% 25%, #6ee7b7 0%, #147a50 48%, #072b1c 100%);
+    }
+
+    @keyframes floatSlowA {
+      0%, 100% { transform: translate3d(0, 0, 35px) rotate(-6deg); }
+      50% { transform: translate3d(0, 14px, 55px) rotate(6deg); }
+    }
+
+    @keyframes floatSlowB {
+      0%, 100% { transform: translate3d(0, 0, 25px) rotate(7deg); }
+      50% { transform: translate3d(0, -14px, 48px) rotate(-7deg); }
+    }
+
+    .float-a { animation: floatSlowA 6.8s ease-in-out infinite; }
+    .float-b { animation: floatSlowB 7.6s ease-in-out infinite; }
+
+    /* Cortina / sello sorpresa al abrir */
+    #surprise-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(247, 231, 180, 0.28) 0%, transparent 56%),
+        linear-gradient(155deg, #6b0d1e 0%, #22040b 55%, #092217 100%);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.05s;
+    }
+
+    #surprise-curtain.is-open {
+      opacity: 0;
+      transform: scale(1.14) translateZ(120px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .seal-ring {
+      width: 126px;
+      height: 126px;
+      border-radius: 9999px;
+      border: 2px solid rgba(247, 231, 180, 0.85);
+      background: radial-gradient(circle at 32% 28%, rgba(255, 240, 189, 0.42), rgba(122, 14, 31, 0.96) 72%);
+      box-shadow: 0 0 60px rgba(212, 175, 55, 0.55), inset 0 0 28px rgba(255, 240, 189, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: sealGlow 2.1s ease-in-out infinite alternate;
+    }
+
+    @keyframes sealGlow {
+      0% { transform: scale(0.96); box-shadow: 0 0 36px rgba(212, 175, 55, 0.36); }
+      100% { transform: scale(1.05); box-shadow: 0 0 70px rgba(247, 231, 180, 0.72); }
+    }
+
+    /* Campanitas doradas animadas */
+    @keyframes bellSwing {
+      0%, 100% { transform: rotate(-13deg); }
+      50% { transform: rotate(13deg); }
+    }
+
+    .bell-swing {
+      display: inline-block;
+      transform-origin: top center;
+      animation: bellSwing 2.5s ease-in-out infinite;
+    }
+
+    /* Canvas de explosión 3D, adornos y destellos */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Marco editorial 3D dorado sobre degradado rubí y esmeralda */
+    .card-frame {
+      background: linear-gradient(168deg, rgba(255, 240, 189, 0.14) 0%, rgba(102, 12, 27, 0.88) 48%, rgba(12, 46, 32, 0.90) 100%);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(247, 231, 180, 0.56);
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out, box-shadow 0.35s ease;
+      box-shadow:
+        0 34px 100px rgba(0, 0, 0, 0.74),
+        0 0 0 1px rgba(212, 175, 55, 0.22),
+        inset 0 1.5px 0 rgba(255, 240, 189, 0.42);
+    }
+
+    .gold-text {
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 10px 30px rgba(212, 175, 55, 0.42));
+    }
+
+    @keyframes cardReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(34px) translateZ(-70px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) translateZ(0) scale(1);
+      }
+    }
+
+    .card-reveal {
+      animation: cardReveal 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="holiday-bg min-h-screen flex flex-col items-center justify-center px-4 py-10 sm:py-14 relative">
+  <!-- Iluminación ambiental y bokeh -->
+  <div class="light-beams" aria-hidden="true"></div>
+  <div class="bokeh-layer" aria-hidden="true"></div>
+
+  <!-- Adornos 3D en esquinas (esferas metálicas, cintas y ramas de pino) -->
+  <div class="ornament-3d float-a top-6 left-4 sm:top-10 sm:left-10 hidden sm:block" aria-hidden="true">
+    <div class="bauble-sphere bauble-ruby w-14 h-14 md:w-16 md:h-16"></div>
+  </div>
+  <div class="ornament-3d float-b top-8 right-4 sm:top-12 sm:right-12 hidden sm:block" aria-hidden="true">
+    <div class="bauble-sphere bauble-gold w-12 h-12 md:w-14 md:h-14"></div>
+  </div>
+  <div class="ornament-3d float-b bottom-10 left-6 sm:bottom-14 sm:left-12 hidden md:block" aria-hidden="true">
+    <div class="bauble-sphere bauble-emerald w-14 h-14"></div>
+  </div>
+  <div class="ornament-3d float-a bottom-12 right-6 sm:bottom-14 sm:right-12 hidden md:block" aria-hidden="true">
+    <div class="bauble-sphere bauble-ruby w-12 h-12"></div>
+  </div>
+
+  <!-- Cortina / sello sorpresa inicial -->
+  <div id="surprise-curtain" role="dialog" aria-label="Sorpresa navideña">
+    <div class="seal-ring mb-5">
+      <span class="bell-swing text-5xl select-none" aria-hidden="true">🔔</span>
+    </div>
+    <p class="font-display text-champagne tracking-[0.28em] uppercase text-xs sm:text-sm">
+      Abriendo sorpresa navideña
+    </p>
+  </div>
+
+  <!-- Canvas de explosión 3D, campanitas y destellos -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Tarjeta editorial principal con inclinación 3D -->
+  <main id="card-tilt-wrap" class="relative z-20 w-full max-w-3xl card-reveal">
+    <article id="holiday-card" class="card-frame rounded-3xl px-6 py-10 sm:px-14 sm:py-16 text-center relative overflow-hidden">
+      <!-- Filigrana dorada y lazo superior en esquinas -->
+      <svg class="hidden sm:block absolute top-4 left-4 w-14 h-14 text-champagne/65 pointer-events-none" viewBox="0 0 64 64" fill="none">
+        <path d="M4 38V12C4 7.58 7.58 4 12 4H38" stroke="currentColor" stroke-width="1.6" />
+        <path d="M10 10C18 10 24 16 24 24" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2 3" />
+        <circle cx="14" cy="14" r="3.5" fill="currentColor" />
+      </svg>
+      <svg class="hidden sm:block absolute top-4 right-4 w-14 h-14 text-champagne/65 pointer-events-none rotate-90" viewBox="0 0 64 64" fill="none">
+        <path d="M4 38V12C4 7.58 7.58 4 12 4H38" stroke="currentColor" stroke-width="1.6" />
+        <path d="M10 10C18 10 24 16 24 24" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2 3" />
+        <circle cx="14" cy="14" r="3.5" fill="currentColor" />
+      </svg>
+      <svg class="hidden sm:block absolute bottom-4 left-4 w-14 h-14 text-champagne/65 pointer-events-none -rotate-90" viewBox="0 0 64 64" fill="none">
+        <path d="M4 38V12C4 7.58 7.58 4 12 4H38" stroke="currentColor" stroke-width="1.6" />
+        <circle cx="14" cy="14" r="3.5" fill="currentColor" />
+      </svg>
+      <svg class="hidden sm:block absolute bottom-4 right-4 w-14 h-14 text-champagne/65 pointer-events-none rotate-180" viewBox="0 0 64 64" fill="none">
+        <path d="M4 38V12C4 7.58 7.58 4 12 4H38" stroke="currentColor" stroke-width="1.6" />
+        <circle cx="14" cy="14" r="3.5" fill="currentColor" />
+      </svg>
+
+      <!-- Etiqueta superior con cinta esmeralda y dorada -->
+      <div class="inline-flex items-center gap-2.5 px-5 py-1.5 rounded-full border border-champagne/55 bg-gradient-to-r from-burgundy/90 via-crimson/70 to-pine/90 text-champagne text-xs sm:text-sm tracking-[0.24em] uppercase mb-6 shadow-lg">
+        <span class="text-emerald-300">✦</span>
+        <span>Temporada de Paz y Encuentro</span>
+        <span class="text-emerald-300">✦</span>
+      </div>
+
+      <!-- Titular principal -->
+      <h1 id="main-title" class="font-display gold-text text-5xl sm:text-6xl md:text-7xl font-bold tracking-wide leading-tight mb-5">
+        Feliz Navidad
+      </h1>
+
+      <!-- Separador con campanitas 3D y rama festiva -->
+      <div class="flex items-center justify-center gap-4 mb-9">
+        <span class="h-px w-14 sm:w-28 bg-gradient-to-r from-transparent via-gold/80 to-champagne"></span>
+        <span class="bell-swing text-2xl sm:text-3xl drop-shadow-[0_6px_14px_rgba(247,231,180,0.55)]" aria-hidden="true">🔔</span>
+        <span class="text-emerald-300 text-base drop-shadow" aria-hidden="true">🎄</span>
+        <span class="bell-swing text-2xl sm:text-3xl drop-shadow-[0_6px_14px_rgba(247,231,180,0.55)]" style="animation-delay: -1.1s;" aria-hidden="true">🔔</span>
+        <span class="h-px w-14 sm:w-28 bg-gradient-to-l from-transparent via-gold/80 to-champagne"></span>
+      </div>
+
+      <!-- Mensaje navideño clásico y profesional -->
+      <section class="max-w-2xl mx-auto space-y-6 font-serif text-ivory/95 text-xl sm:text-2xl md:text-[1.72rem] leading-relaxed">
+        <p class="italic text-champagne text-2xl sm:text-3xl drop-shadow-[0_4px_16px_rgba(247,231,180,0.28)]">
+          Que la luz de esta Nochebuena alcance cada hogar.
+        </p>
+        <p>
+          En estas fechas tan significativas, me dirijo a cada persona que abre este mensaje con un sentimiento de profunda gratitud. A lo largo del año hemos compartido caminos, aprendizajes, silencios que acompañan y gestos de confianza que sostienen lo que somos; por ello, mi primer deseo es celebrar la unión que trasciende distancias y nos recuerda el valor de estar presentes.
+        </p>
+        <p>
+          Que la Navidad traiga consigo una paz serena, capaz de aliviar el cansancio acumulado y devolver claridad al corazón. En medio de un mundo que suele avanzar con prisa, ojalá esta pausa nos permita honrar lo esencial, reconciliar lo pendiente y cultivar una esperanza firme que no dependa de las circunstancias.
+        </p>
+        <p>
+          Que el nuevo año nos encuentre con propósito renovado, integridad en cada decisión y salud para construir proyectos duraderos. Les deseo una prosperidad justa, compartida y llena de sentido, donde el éxito personal camine de la mano con el bienestar de quienes nos rodean.
+        </p>
+        <p class="text-champagne/95">
+          Con todo mi aprecio, les deseo una Feliz Navidad y un venturoso Año Nuevo.
+        </p>
+      </section>
+
+      <!-- Única firma al final -->
+      <footer class="mt-11 pt-8 border-t border-champagne/40">
+        <p class="font-display text-3xl sm:text-4xl md:text-[2.6rem] tracking-[0.15em] gold-text font-semibold">
+          ATT. Ronaldo_Infante
+        </p>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    // Explosión navideña 3D con campanitas, esferas metálicas, estrellas y destellos en canvas
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    const curtain = document.getElementById('surprise-curtain');
+    const card = document.getElementById('holiday-card');
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let sparkles = [];
+    let audioPlayed = false;
+
+    const PALETTE = ['#fff0bd', '#f7e7b4', '#d4af37', '#e02642', '#9e1129', '#198658', '#fbf7ee'];
+    const ORNAMENTS = ['🔔', '✨', '⭐', '🎄', '❄️', '🎁'];
+
+    // Campanilleo sutil sintetizado al abrir la sorpresa (sin archivos externos)
+    function playChimeBurst() {
+      if (audioPlayed) return;
+      audioPlayed = true;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ac = new AudioCtx();
+        const notes = [1046.5, 1318.5, 1567.98, 2093.0];
+        notes.forEach((freq, idx) => {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ac.currentTime + idx * 0.09);
+          gain.gain.setValueAtTime(0.0001, ac.currentTime + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.045, ac.currentTime + idx * 0.09 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + idx * 0.09 + 0.9);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(ac.currentTime + idx * 0.09);
+          osc.stop(ac.currentTime + idx * 0.09 + 0.95);
+        });
+      } catch (_) {
+        // Ignorado si el navegador bloquea audio automático
+      }
+    }
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initAmbientSparkles() {
+      sparkles = Array.from({ length: 78 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        z: Math.random() * 1.3 + 0.4,
+        r: Math.random() * 2.6 + 0.8,
+        vy: Math.random() * 0.72 + 0.25,
+        vx: (Math.random() - 0.5) * 0.45,
+        phase: Math.random() * Math.PI * 2,
+        color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+      }));
+    }
+
+    function triggerHolidayExplosion(originX, originY) {
+      // Doble onda expansiva luminosa
+      [0, 140].forEach((delay, idx) => {
+        setTimeout(() => {
+          particles.push({
+            type: 'ring',
+            x: originX,
+            y: originY,
+            radius: 14,
+            maxRadius: Math.max(width, height) * (idx === 0 ? 0.46 : 0.34),
+            alpha: idx === 0 ? 0.92 : 0.65,
+          });
+        }, delay);
+      });
+
+      // Adornos, campanitas y esferas metálicas 3D
+      for (let i = 0; i < 64; i++) {
+        const angle = (Math.PI * 2 * i) / 64 + (Math.random() - 0.5) * 0.22;
+        const speed = Math.random() * 10.5 + 3.4;
+        const depth = Math.random() * 0.85 + 0.6;
+        particles.push({
+          type: 'glyph',
+          glyph: ORNAMENTS[i % ORNAMENTS.length],
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed * depth,
+          vy: Math.sin(angle) * speed * depth - 2.8,
+          gravity: 0.14,
+          drag: 0.985,
+          size: (Math.random() * 15 + 19) * depth,
+          rotation: (Math.random() - 0.5) * 0.9,
+          vr: (Math.random() - 0.5) * 0.1,
+          alpha: 1,
+          decay: Math.random() * 0.0075 + 0.0055,
+        });
+      }
+
+      // Destellos dorados, rubí y esmeralda
+      for (let i = 0; i < 115; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 13 + 2.2;
+        particles.push({
+          type: 'spark',
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.8,
+          gravity: 0.11,
+          drag: 0.978,
+          radius: Math.random() * 4.8 + 1.8,
+          color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+          alpha: 1,
+          decay: Math.random() * 0.012 + 0.008,
+        });
+      }
+    }
+
+    function renderLoop() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Destellos ambientales con paralaje de profundidad
+      for (const s of sparkles) {
+        s.y += s.vy * s.z;
+        s.x += (s.vx + Math.sin(s.phase) * 0.28) * s.z;
+        s.phase += 0.032;
+        if (s.y > height + 18) {
+          s.y = -18;
+          s.x = Math.random() * width;
+        }
+        const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(s.phase));
+        ctx.save();
+        ctx.globalAlpha = twinkle * Math.min(0.85, 0.55 * s.z);
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r * s.z, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Partículas de explosión
+      const nextParticles = [];
+      for (const p of particles) {
+        if (p.type === 'ring') {
+          p.radius += (p.maxRadius - p.radius) * 0.075 + 7;
+          p.alpha -= 0.022;
+          if (p.alpha > 0.02) {
+            ctx.save();
+            ctx.strokeStyle = `rgba(247, 231, 180, ${p.alpha})`;
+            ctx.lineWidth = 2.8;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+            nextParticles.push(p);
+          }
+        } else if (p.type === 'glyph') {
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.vr;
+          p.alpha -= p.decay;
+          if (p.alpha > 0.02) {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            ctx.font = `${p.size}px serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(p.glyph, 0, 0);
+            ctx.restore();
+            nextParticles.push(p);
+          }
+        } else {
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+          if (p.alpha > 0.02) {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            nextParticles.push(p);
+          }
+        }
+      }
+      particles = nextParticles;
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    // Inclinación 3D suave de la tarjeta al mover el cursor
+    window.addEventListener('pointermove', (e) => {
+      if (!card || window.innerWidth < 768) return;
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      const rotY = nx * 4.5;
+      const rotX = -ny * 4.2;
+      card.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+    });
+
+    window.addEventListener('pointerleave', () => {
+      if (card) card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initAmbientSparkles();
+    });
+
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      initAmbientSparkles();
+      renderLoop();
+
+      // Sorpresa al abrir: sello luminoso, explosión 3D de campanitas y revelación
+      setTimeout(() => {
+        curtain.classList.add('is-open');
+        playChimeBurst();
+        triggerHolidayExplosion(width * 0.5, height * 0.40);
+      }, 950);
+    });
+  </script>
+</body>
+</html>
